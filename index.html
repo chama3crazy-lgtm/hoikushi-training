@@ -741,7 +741,8 @@ select:focus { border-color: var(--primary); outline: none; }
     // Save result
     results.push({
       question: q,
-      userAnswer: userSelected.map(i => choices[i]).join(', '),
+      userAnswer: userSelected.map(i => choices[i]).join('\n'),
+      correctAnswerText: correctIndices.map(i => choices[i]).join('\n'),
       isCorrect
     });
 
@@ -793,8 +794,8 @@ select:focus { border-color: var(--primary); outline: none; }
           <div class="review-q"><span class="${markClass}">${mark}</span> ${r.question.exam_year} ${r.question.subject} ${r.question.question_number}</div>
           <div class="review-answer">
             <div style="font-size:0.85rem;margin-bottom:4px;white-space:pre-wrap;word-break:break-word;">${escapeHtml(r.question.question_text)}</div>
-            <div class="review-your">\u25B6 あなたの回答: ${escapeHtml(r.userAnswer)}</div>
-            <div class="review-correct">\u2713 正解: ${escapeHtml(r.question.correct_answer)}</div>
+            <div class="review-your" style="white-space:pre-wrap;word-break:break-word;">\u25B6 あなたの回答:\n${escapeHtml(r.userAnswer)}</div>
+            <div class="review-correct" style="white-space:pre-wrap;word-break:break-word;">\u2713 正解:\n${escapeHtml(r.correctAnswerText)}</div>
           </div>
         `;
         reviewList.appendChild(div);
