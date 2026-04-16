@@ -455,7 +455,7 @@ select:focus { border-color: var(--primary); outline: none; }
   </div>
 
   <div class="card" id="review-card" style="display:none;">
-    <h2>間違えた問題</h2>
+    <h2>解答一覧</h2>
     <div id="review-list"></div>
   </div>
 
@@ -777,22 +777,24 @@ select:focus { border-color: var(--primary); outline: none; }
       barFill.style.width = pct + '%';
     });
 
-    // Wrong answers review
-    const wrongResults = results.filter(r => !r.isCorrect);
+    // All answers review
     const reviewCard = document.getElementById('review-card');
     const reviewList = document.getElementById('review-list');
     reviewList.innerHTML = '';
 
-    if (wrongResults.length > 0) {
+    if (results.length > 0) {
       reviewCard.style.display = 'block';
-      wrongResults.forEach(r => {
+      results.forEach(r => {
         const div = document.createElement('div');
         div.className = 'review-item';
+        const mark = r.isCorrect ? '\u2713' : '\u2717';
+        const markClass = r.isCorrect ? 'review-correct' : 'review-your';
         div.innerHTML = `
-          <div class="review-q">${r.question.exam_year} ${r.question.subject} ${r.question.question_number}</div>
+          <div class="review-q"><span class="${markClass}">${mark}</span> ${r.question.exam_year} ${r.question.subject} ${r.question.question_number}</div>
           <div class="review-answer">
-            <div style="font-size:0.85rem;margin-bottom:4px;white-space:pre-wrap;">${escapeHtml(r.question.question_text.substring(0, 100))}...</div>
-            <div class="review-correct">\u2713 正解: ${r.question.correct_answer}</div>
+            <div style="font-size:0.85rem;margin-bottom:4px;white-space:pre-wrap;word-break:break-word;">${escapeHtml(r.question.question_text)}</div>
+            <div class="review-your">\u25B6 あなたの回答: ${escapeHtml(r.userAnswer)}</div>
+            <div class="review-correct">\u2713 正解: ${escapeHtml(r.question.correct_answer)}</div>
           </div>
         `;
         reviewList.appendChild(div);
